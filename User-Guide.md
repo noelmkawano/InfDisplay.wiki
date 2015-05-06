@@ -10,6 +10,6 @@ To get started enter the group code "ICS613s15" and click on the submit button. 
 
 Drawing can be done simply by clicking on the individual array of boxes. The resulting submission will theoretically drive the Infinity Display. As of right now, the entries are stored in the Live Feed page. A collection of submissions will theoretically produce a video feed created by the audience. Additional interaction and stimulation can come in the form of awards given to users with high submittals or unique animations.
 
-https://github.com/noelmkawano/InfDisplay/blob/master/public/images/images/livefeed.JPG
+![](https://github.com/noelmkawano/InfDisplay/blob/master/public/images/images/livefeed.JPG)
 
 Thats it! Now go out there and Play!
