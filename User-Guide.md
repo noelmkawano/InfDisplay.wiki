@@ -2,7 +2,7 @@
 
 Go to this website: http://www.infdisplay.com/
 
-![](https://github.com/noelmkawano/InfDisplay/tree/public/images/images/homepage2.JPG)
+![](https://github.com/noelmkawano/InfDisplay/tree/master/public/images/images/homepage2.JPG)
 
 To get started click on the center text. This will bring you to the Play page where you will be asked to enter the name of your unique animation, the animation file you'd like to use, and various parameters that alter the animation.
 
