@@ -1,7 +1,5 @@
 # Welcome to the Party!
 
-This web app controls each of the 576 LEDs on the Infinity Display with a virtual canvas. The user will animate a frame, input a password, and submit the frame to the display. Each accepted submittal is added/combined from the previous frames and pushed to the display. The current version allows for one preset color (white) and all frames are wiped after 60 seconds.
-
 To get started go to this website: http://www.infdisplay.com/
 
 The following home page will render in your browser.
