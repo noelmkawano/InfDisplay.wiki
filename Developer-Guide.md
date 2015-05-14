@@ -18,22 +18,30 @@ In order to run this application following steps below:
 3. Fork the [InfinityDisplay repository](https://github.com/noelmkawano/InfinityDisplay).
 
 4. Copy the repo into your local drive using the GitHub app.
+
 ![](https://github.com/noelmkawano/InfinityDisplay/blob/master/doc/githubclone.JPG)
 
 5. Open IntelliJ and import the project directory. 
+
 ![](https://github.com/noelmkawano/InfinityDisplay/blob/master/doc/import.JPG)
 
 6. In GitShell follow the same directory and test the application.
+
 ![](https://github.com/noelmkawano/InfinityDisplay/blob/master/doc/activatortest.JPG)
 
 7. Start the Play Runtime.
+
 ![](https://github.com/noelmkawano/InfinityDisplay/blob/master/doc/activatorrun.JPG)
 
 8. Open a browser and access the webapp home page from url(http://localhost:9000)
+
 ![](https://github.com/noelmkawano/InfinityDisplay/blob/master/doc/local.JPG)
 
-## Processing
-`/* Created by Noel Kawano 5/12/2015 */
+## Processing Code
+
+The core concept revolves around the communication between the users input from the website and the reading of that information from the physical board. That communication is handled by the Processing IDE. The main function that we will be using is 
+`
+/* Created by Noel Kawano 5/12/2015 */
 
 //Import the serial library.
 import processing.serial.*;
@@ -163,8 +171,11 @@ void draw() {
       println(val);
     }
   }
-}`
+}
+`
+
 ## Arduino
+
 `/* Created by Noel Kawano 5/12/2015 */
 
 //Import the Adafruit library.
