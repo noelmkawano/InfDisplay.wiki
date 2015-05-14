@@ -40,7 +40,7 @@ In order to run this application following steps below:
 ## Processing Code
 
 The core concept revolves around the communication between the users input from the website and the reading of that information from the physical board. That communication is handled by the Processing IDE. The main function that we will be using is 
-`
+"
 /* Created by Noel Kawano 5/12/2015 */
 
 //Import the serial library.
@@ -172,7 +172,7 @@ void draw() {
     }
   }
 }
-`
+"
 
 ## Arduino
 
