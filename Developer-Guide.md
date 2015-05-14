@@ -1,5 +1,12 @@
-## Overview
-The system must focus on simplicity! Users will be using this application in either an altered state and/or in a very disruptive environment. Limiting inputs and exploring visual aids should be the strong suit of this application.
+# Overview
+The system runs on four different elements:
+
+* The web host built from IntelliJ (and its PSQL database)
+* Processing IDE
+* Arduino IDE
+* Arduino UNO microcontroller (Display Hardware)
+
+## 
 
 ## Installing
 In order to run this application following steps below:
