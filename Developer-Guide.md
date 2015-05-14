@@ -7,7 +7,7 @@ The system runs on four different elements:
 * Arduino UNO microcontroller (Display Hardware)
 
 ## Installing
-In order to run this application following steps below:
+In order to run this web application following steps below:
 
 1. Install a coding environment. This repo was developed under IntelliJ IDEA 14.0.3
    * You can download IntelliJ [here](https://www.jetbrains.com/idea/download/).
@@ -175,142 +175,144 @@ The core concept revolves around the communication between the users input from 
 
 ## Arduino
 
-`/* Created by Noel Kawano 5/12/2015 */
-
-//Import the Adafruit library.
-#include <Adafruit_NeoPixel.h>
-
-//Define the eight data lines and their repective pins to the Arduino Uno.
-Adafruit_NeoPixel strip1 = Adafruit_NeoPixel(72, 2, NEO_GRB + NEO_KHZ800);
-Adafruit_NeoPixel strip2 = Adafruit_NeoPixel(72, 3, NEO_GRB + NEO_KHZ800);
-Adafruit_NeoPixel strip3 = Adafruit_NeoPixel(72, 4, NEO_GRB + NEO_KHZ800);
-Adafruit_NeoPixel strip4 = Adafruit_NeoPixel(72, 5, NEO_GRB + NEO_KHZ800);
-Adafruit_NeoPixel strip5 = Adafruit_NeoPixel(72, 6, NEO_GRB + NEO_KHZ800);
-Adafruit_NeoPixel strip6 = Adafruit_NeoPixel(72, 7, NEO_GRB + NEO_KHZ800);
-Adafruit_NeoPixel strip7 = Adafruit_NeoPixel(72, 8, NEO_GRB + NEO_KHZ800);
-Adafruit_NeoPixel strip8 = Adafruit_NeoPixel(72, 9, NEO_GRB + NEO_KHZ800);
-
-//Define the serial varibales.
-char val;
-char val2;
-
-//Define the counter variable.
-int counter = 0;
-
-void setup() {
-  //Define the baud rate.
-  Serial.begin(9600);
-  
-  //Begin communication to the data lines.
-  strip1.begin();
-  strip1.show();
-  strip2.begin();
-  strip2.show();
-  strip3.begin();
-  strip3.show();
-  strip4.begin();
-  strip4.show();
-  strip5.begin();
-  strip5.show();
-  strip6.begin();
-  strip6.show();
-  strip7.begin();
-  strip7.show();
-  strip8.begin();
-  strip8.show();
-}
-
-void loop() {
-  //Wait to recieve something.
-  if (Serial.available()) {
-    //Read the first value as the data line id.
-    val = Serial.read();
-    delay(10);
+    /* Created by Noel Kawano 5/12/2015 */
     
-    //Read the second value as the LED location.
-    val2 = Serial.read();
-    delay(10);
-  }
-  
-  //If the first value is 101 activate strip1 (data line 2).
-  if (val == 101) {
-    //Take the second value and turn the respective LED on.
-    strip1.setPixelColor(val2, strip1.Color(255,255,255));
-    strip1.show();
-  }
-  
-  //If the first value is 102 activate strip1 (data line 3).
-  if (val == 102) {
-    strip2.setPixelColor(val2, strip2.Color(255,255,255));
-    strip2.show();
-  }
-  
-  //If the first value is 103 activate strip1 (data line 4).
-  if (val == 103) {
-    strip3.setPixelColor(val2, strip3.Color(255,255,255));
-    strip3.show();
-  }
-  
-  //If the first value is 104 activate strip1 (data line 5).
-  if (val == 104) {
-    strip4.setPixelColor(val2, strip4.Color(255,255,255));
-    strip4.show();
-  }
-  
-  //If the first value is 105 activate strip1 (data line 6).
-  if (val == 105) {
-    strip5.setPixelColor(val2, strip5.Color(255,255,255));
-    strip5.show();
-  }
-  
-  //If the first value is 106 activate strip1 (data line 7).
-  if (val == 106) {
-    strip6.setPixelColor(val2, strip6.Color(255,255,255));
-    strip6.show();
-  }
-  
-  //If the first value is 107 activate strip1 (data line 8).
-  if (val == 107) {
-    strip7.setPixelColor(val2, strip7.Color(255,255,255));
-    strip7.show();
-  }
-  
-  //If the first value is 108 activate strip1 (data line 9).
-  if (val == 108) {
-    strip8.setPixelColor(val2, strip8.Color(255,255,255));
-    strip8.show();
-  }
-  
-  //Add one to the counter
-  counter=counter++;
-  
-  //If the counter is at 10000 wipe the board to black.
-  if (counter == 10000) {
-    for (int i=0; i < 72; i++) {
-      strip1.setPixelColor(i, strip1.Color(0,0,0));
-      strip2.setPixelColor(i, strip2.Color(0,0,0));
-      strip3.setPixelColor(i, strip3.Color(0,0,0));
-      strip4.setPixelColor(i, strip4.Color(0,0,0));
-      strip5.setPixelColor(i, strip5.Color(0,0,0));
-      strip6.setPixelColor(i, strip6.Color(0,0,0));
-      strip7.setPixelColor(i, strip7.Color(0,0,0));
-      strip8.setPixelColor(i, strip8.Color(0,0,0));
+    //Import the Adafruit library.
+    #include <Adafruit_NeoPixel.h>
+    
+    //Define the eight data lines and their repective pins to the Arduino Uno.
+    Adafruit_NeoPixel strip1 = Adafruit_NeoPixel(72, 2, NEO_GRB + NEO_KHZ800);
+    Adafruit_NeoPixel strip2 = Adafruit_NeoPixel(72, 3, NEO_GRB + NEO_KHZ800);
+    Adafruit_NeoPixel strip3 = Adafruit_NeoPixel(72, 4, NEO_GRB + NEO_KHZ800);
+    Adafruit_NeoPixel strip4 = Adafruit_NeoPixel(72, 5, NEO_GRB + NEO_KHZ800);
+    Adafruit_NeoPixel strip5 = Adafruit_NeoPixel(72, 6, NEO_GRB + NEO_KHZ800);
+    Adafruit_NeoPixel strip6 = Adafruit_NeoPixel(72, 7, NEO_GRB + NEO_KHZ800);
+    Adafruit_NeoPixel strip7 = Adafruit_NeoPixel(72, 8, NEO_GRB + NEO_KHZ800);
+    Adafruit_NeoPixel strip8 = Adafruit_NeoPixel(72, 9, NEO_GRB + NEO_KHZ800);
+    
+    //Define the serial varibales.
+    char val;
+    char val2;
+    
+    //Define the counter variable.
+    int counter = 0;
+    
+    void setup() {
+      //Define the baud rate.
+      Serial.begin(9600);
+      
+      //Begin communication to the data lines.
+      strip1.begin();
+      strip1.show();
+      strip2.begin();
+      strip2.show();
+      strip3.begin();
+      strip3.show();
+      strip4.begin();
+      strip4.show();
+      strip5.begin();
+      strip5.show();
+      strip6.begin();
+      strip6.show();
+      strip7.begin();
+      strip7.show();
+      strip8.begin();
+      strip8.show();
     }
     
-    strip1.show();
-    strip2.show();
-    strip3.show();
-    strip4.show();
-    strip5.show();
-    strip6.show();
-    strip7.show();
-    strip8.show();
-    
-    //Reset the counter.
-    counter=0;
-  }
-}`
+    void loop() {
+      //Wait to recieve something.
+      if (Serial.available()) {
+        //Read the first value as the data line id.
+        val = Serial.read();
+        delay(10);
+        
+        //Read the second value as the LED location.
+        val2 = Serial.read();
+        delay(10);
+      }
+      
+      //If the first value is 101 activate strip1 (data line 2).
+      if (val == 101) {
+        //Take the second value and turn the respective LED on.
+        strip1.setPixelColor(val2, strip1.Color(255,255,255));
+        strip1.show();
+      }
+  
+      //If the first value is 102 activate strip1 (data line 3).
+      if (val == 102) {
+        strip2.setPixelColor(val2, strip2.Color(255,255,255));
+        strip2.show();
+      }
+      
+      //If the first value is 103 activate strip1 (data line 4).
+      if (val == 103) {
+        strip3.setPixelColor(val2, strip3.Color(255,255,255));
+        strip3.show();
+      }
+      
+      //If the first value is 104 activate strip1 (data line 5).
+      if (val == 104) {
+        strip4.setPixelColor(val2, strip4.Color(255,255,255));
+        strip4.show();
+      }
+      
+      //If the first value is 105 activate strip1 (data line 6).
+      if (val == 105) {
+        strip5.setPixelColor(val2, strip5.Color(255,255,255));
+        strip5.show();
+      }
+      
+      //If the first value is 106 activate strip1 (data line 7).
+      if (val == 106) {
+        strip6.setPixelColor(val2, strip6.Color(255,255,255));
+        strip6.show();
+      }
+      
+      //If the first value is 107 activate strip1 (data line 8).
+      if (val == 107) {
+        strip7.setPixelColor(val2, strip7.Color(255,255,255));
+        strip7.show();
+      }
+      
+      //If the first value is 108 activate strip1 (data line 9).
+      if (val == 108) {
+        strip8.setPixelColor(val2, strip8.Color(255,255,255));
+        strip8.show();
+      }
+      
+      //Add one to the counter
+      counter=counter++;
+      
+      //If the counter is at 10000 wipe the board to black.
+      if (counter == 10000) {
+        for (int i=0; i < 72; i++) {
+          strip1.setPixelColor(i, strip1.Color(0,0,0));
+          strip2.setPixelColor(i, strip2.Color(0,0,0));
+          strip3.setPixelColor(i, strip3.Color(0,0,0));
+          strip4.setPixelColor(i, strip4.Color(0,0,0));
+          strip5.setPixelColor(i, strip5.Color(0,0,0));
+          strip6.setPixelColor(i, strip6.Color(0,0,0));
+          strip7.setPixelColor(i, strip7.Color(0,0,0));
+          strip8.setPixelColor(i, strip8.Color(0,0,0));
+        }
+        
+        strip1.show();
+        strip2.show();
+        strip3.show();
+        strip4.show();
+        strip5.show();
+        strip6.show();
+        strip7.show();
+        strip8.show();
+        
+        //Reset the counter.
+        counter=0;
+      }
+    }
+
 ## Build
+
 ![](https://github.com/noelmkawano/InfDisplay/blob/master/public/images/1.jpg)
 ![](https://github.com/noelmkawano/InfDisplay/blob/master/public/images/2.jpg)
 ![](https://github.com/noelmkawano/InfDisplay/blob/master/public/images/3.jpg)
