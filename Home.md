@@ -19,7 +19,7 @@ A LED matrix is an array of lights similar to a TV, but with a low pixel density
 
 The Infinity Display is a combination of these two subjects. The parallel mirrors lay on the frame with a LED display as a back light. The light from the LEDs become trapped between the mirrors and create the tunneling optical illusion of an infinity mirror.
 
-The goal of this repository is to develope a controller that will drive the LEDs based on inputs submitted by multiple users. If you want to know more about this web app refer to the following guides.
+The goal of this repository is to develop a controller that will drive the LEDs based on inputs submitted by multiple users. If you want to know more about this web app refer to the following guides.
 
 ## User Guide
 
