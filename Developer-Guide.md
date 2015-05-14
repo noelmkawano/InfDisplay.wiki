@@ -39,7 +39,11 @@ In order to run this web application following steps below:
 
 ## Processing Code
 
-The core concept revolves around the communication between the users input from the website and the reading of that information from the physical board. That communication is handled by the Processing IDE. The main function that we will be using is 
+Download the Processing IDE [here](https://processing.org/).
+
+Open the application then copy and paste the code below. Do not run the application until after uploading the Arduino code in the next section. Doing so will clog the serial port, preventing the microcontroller from being programmed.
+
+The core concept revolves around the communication between the users input from the website and the reading of that information from the physical board. That communication is handled by the Processing IDE. The main function that we will be using is loadstrings(). Processing uses that function to call on the infdisplay.com/live page that houses the checkbox submission data. That data is read and placed into a string. That string then runs through a second function called split(). This time the code will find the last line of data, then distinguish the characters between numbers and commas. The result is an array of data points that was submitted by the last user. With this new array the values are mapped from the checkbox map (TreeMap) to an array numbering 0 to 575. Based on the location of the data point and the hard wiring of the display two values are created. For example, if the user submits checkbox (3,24) the read value should be 100. This 100 is the third checkbox from the top left so its new mapped value is 3. Now it is Processings job to notify the Arduino where it should turn on the LED. Two values are sent, the data line and the location of the LED in the data line.  More on that in the next section.
 
     /* Created by Noel Kawano 5/12/2015 */
     
@@ -174,6 +178,14 @@ The core concept revolves around the communication between the users input from 
 
 
 ## Arduino
+
+Download the Arduino IDE [here](http://www.arduino.cc/).
+
+Arduino UNOs can be purchased [here](http://www.adafruit.com/products/50).
+
+Open the application then copy and paste the below code. Upload the code to the Arduino. Keep the device connected and run the Processing code. The LED on pin 13 should consistently flicker, indicating the flow of data.
+
+The Arduino is the chosen microcontroller for this system. The hardware consists of 8 data lines each with 72 LEDs. The Infinity Display is a 24 by 24 matrix so every data line is folded in into 3 zigzag patterns. Serial communication between Processing and Arduino limit the values sent over Serial to be below 128. Because we are unable to send the hard value location of the LEDs above 127, Processing had to handle both the data line used and the location of the LED in the data line. This may result in a possible misalignment of variables to the incoming serial data points. If this happens, the current solution is to stop and restart the processing code.
 
     /* Created by Noel Kawano 5/12/2015 */
     
@@ -313,21 +325,56 @@ The core concept revolves around the communication between the users input from 
 
 ## Build
 
+In this section I will briefly describe the build process of the physical Infinity Display.
+
+The frame was made out of MDF and press board wood. I bought these at Home Depot and had them cut to exact size at [Min Plastics](http://www.minplastics.com/).
+
 ![](https://github.com/noelmkawano/InfDisplay/blob/master/public/images/1.jpg)
+
+The wood pieces were connected using metal brackets and long wood screws to hold the 3' x 3' structure. The image below represents the front frame.
+
 ![](https://github.com/noelmkawano/InfDisplay/blob/master/public/images/2.jpg)
-![](https://github.com/noelmkawano/InfDisplay/blob/master/public/images/3.jpg)
-![](https://github.com/noelmkawano/InfDisplay/blob/master/public/images/4.jpg)
+
+After the front frame was assembled a 3' x 3' glass piece was placed inside. The glass was bought at [Glass Guru](http://www.theglassguruofhonolulu.com/) and Tinted to become a two-way mirror at [TNT Tinting](http://www.tnttinting.com/).
+
 ![](https://github.com/noelmkawano/InfDisplay/blob/master/public/images/5.jpg)
+
+Next, the inner frame was assembled and painted black. Depending on the application, black LED strips on a black background help to distinguish the individual pixels. 
+
 ![](https://github.com/noelmkawano/InfDisplay/blob/master/public/images/6.jpg)
+
+These bars were screwed into the frame on top of the first glass. I don't have a picture but the next piece of glass was placed above the inner frame. This completed the infinity mirror.
+
 ![](https://github.com/noelmkawano/InfDisplay/blob/master/public/images/7.jpg)
-![](https://github.com/noelmkawano/InfDisplay/blob/master/public/images/8.jpg)
-![](https://github.com/noelmkawano/InfDisplay/blob/master/public/images/9.jpg)
+
+Next, I would construct the housing for the LED display. This was done using a flat piece of press board and 24 rows of balsa wood. I like to use balsa wood as a shelf to keep my LEDs aligned and to also protect them from the frame's pressure.
+
 ![](https://github.com/noelmkawano/InfDisplay/blob/master/public/images/10.jpg)
+
+This was also painted black for the same reason as the inner frame.
+
 ![](https://github.com/noelmkawano/InfDisplay/blob/master/public/images/11.jpg)
+
+The LED strips were glued  to the housing. There is no particular reason for the zebra pattern. I simply did not have enough money to buy all black LED strips.
+
 ![](https://github.com/noelmkawano/InfDisplay/blob/master/public/images/12.jpg)
+
+These strips have three pins, power (5V), data, and ground. Each of these were soldered on to flexable wires and color coded for organization.
+
 ![](https://github.com/noelmkawano/InfDisplay/blob/master/public/images/13.jpg)
+
+The mess of wires were bunched using zip ties.
+
 ![](https://github.com/noelmkawano/InfDisplay/blob/master/public/images/14.jpg)
+
+The finished wiring job assembled all power lines into one breadboard and ground into another (parallel). This helps to preserve the life of the LEDs. The eight data lines were placed apart and connected to their respective pins on the micro controller.
+
 ![](https://github.com/noelmkawano/InfDisplay/blob/master/public/images/15.jpg)
+
+The result was a 24 x 24 LED display with functional animations run by a sample processing code.
+
 ![](https://github.com/noelmkawano/InfDisplay/blob/master/public/images/16.jpg)
-![](https://github.com/noelmkawano/InfDisplay/blob/master/public/images/17.jpg)
+
+The finished design was showcased at the 2015 College of Engineering Banquet. 
+
 ![](https://github.com/noelmkawano/InfDisplay/blob/master/public/images/18.jpg)
