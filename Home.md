@@ -2,7 +2,11 @@
 
 ![](https://github.com/noelmkawano/InfinityDisplay/blob/master/doc/hard.jpg)
 
-My name is Noel Kawano and I am the creator of the Infinity Display! This piece of hardware incorporates two subjects, infinity mirrors and light emitting diode (LED) matrices. 
+## Overview
+
+InfDisplay.com is a website that allows users to collaboratively animate a LED display.  This piece of hardware incorporates two subjects, infinity mirrors and light emitting diode (LED) matrices. More of the theory can be found ![here](http://www.infdisplay.com/theory). Users can get started right away in the link below.
+
+![](http://www.infdisplay.com/)
 
 An infinity mirror is an optical illusion created by two parallel mirrors reflecting light between each other. This can be typically found in restrooms. Infinity mirrors is a common project for DIY hobbyists and was my first project as a college student.
 
