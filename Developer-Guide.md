@@ -6,7 +6,11 @@ The system runs on four different elements:
 * Arduino IDE
 * Arduino UNO microcontroller (Display Hardware)
 
-## 
+## Processing
+
+## Arduino
+
+## Build
 
 ## Installing
 In order to run this application following steps below:
