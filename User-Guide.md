@@ -35,5 +35,5 @@ Thats it! Now go out there and Play!
 ##Notes
 
 * Users can find more information about the project from the GitHub link in the navbar.
-* Users can find more information about the creator from the Web link in the navbar.
+* Users can find more information about the creator from the About Us link in the navbar.
 * Developers can use the live page to see the print out of the checkbox data points.
